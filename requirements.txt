@@ -1,4 +1,5 @@
 aiogram==3.13.1
 python-dotenv==1.0.1
 xai-sdk==1.5.0  # xAI agentic API
-aiohttp  # xai-sdk 依賴
+aiosqlite==0.21.0
+apscheduler==3.11.2
