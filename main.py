@@ -5,8 +5,11 @@ from typing import NoReturn
 
 import config
 from aiogram import Bot, Dispatcher
+from aiogram import Bot, Dispatcher
 from aiogram.filters import Command
 from aiogram.types import Message
+from aiogram import Router
+import handlers.ai_proxy as ai_proxy  # Phase 2 xAI
 
 # Logging setup
 logging.basicConfig(
@@ -28,6 +31,9 @@ async def on_shutdown() -> None:
 # Bot 實例
 bot = Bot(token=config.TELEGRAM_TOKEN)
 dp = Dispatcher()
+
+# Phase 2: 包含 xAI router
+dp.include_router(ai_proxy.router)
 
 @dp.message(Command("start"))
 async def cmd_start(message: Message) -> None:
