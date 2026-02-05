@@ -35,8 +35,7 @@ async def safe_exec(code: str) -> Dict[str, Any]:
                 sys.executable, "-c", code,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
-                cwd=sandbox_dir,
-                limit_modules=True  # 未來 restrictedpython
+                cwd=sandbox_dir
             )
             stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=10.0)
             out = stdout.decode('utf-8', errors='ignore').strip()
@@ -53,8 +52,10 @@ async def safe_exec(code: str) -> Dict[str, Any]:
         logger.error(f"Safe exec 錯誤: {e}")
         return {"success": False, "stderr": str(e)}
 
-# 自測 (開發時跑)
+# 自測
 if __name__ == "__main__":
     async def test():
-        print(await safe_exec("print(2+2); import math; print(math.pi)"))
+        res1 = await safe_exec("print(2+2)")
+        res2 = await safe_exec("import math; print(math.sqrt(16))")
+        print(res1, res2)
     asyncio.run(test())

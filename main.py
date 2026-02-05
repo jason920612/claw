@@ -68,6 +68,8 @@ async def main() -> NoReturn:
     try:
         await config.validate_config()
         await on_startup()
+from scheduler import start_scheduler
+await start_scheduler()
         # skip_updates 忽略啟動前訊息
         await dp.start_polling(bot, skip_updates=True)
     except Exception as e:

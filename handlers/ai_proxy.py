@@ -17,7 +17,8 @@ logger = logging.getLogger(__name__)
 router = Router()
 
 client = Client(api_key=config.XAI_API_KEY)
-tools = [web_search(), x_search(), code_execution(), tools.safe_exec.safe_exec]  # + Phase 3 safe_exec
+from tools.loader import load_custom_tools
+tools = [web_search(), x_search(), code_execution(), tools.safe_exec.safe_exec] + load_custom_tools()  # Phase 4 動態
 
 @router.message(F.text & ~Command("start", "help"))
 async def ai_proxy(message: Message) -> NoReturn:
