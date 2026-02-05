@@ -1,0 +1,5 @@
+aiogram==3.13.1
+xai-sdk==1.5.0
+python-dotenv==1.0.1
+apscheduler==3.10.4  # Phase 6 定時任務
+restrictedpython==2024.4  # Phase 3 安全 exec
